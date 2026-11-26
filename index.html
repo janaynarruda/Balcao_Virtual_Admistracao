@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balcão Virtual da Coordenação do Curso de Administração</title>
+<meta name="description" content="Tire dúvidas sobre matrícula, estágio, TCC, atividades complementares e prazos do curso de Administração (UFPI/CSHNB).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Início">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg>
+      </span>
+      <span class="brand-t"><strong>Balcão Virtual da Coordenação</strong><small>do Curso de Administração</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#assuntos">Assuntos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#prazos">Prazos</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#contato" class="nav-cta">Fale com a coordenação</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro" title="Tema">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <span class="pill">UFPI · Campus Senador Helvídio Nunes de Barros · Picos</span>
+      <h1>Suas dúvidas do curso, <em>respondidas na hora.</em></h1>
+      <p class="lead">Pergunte sobre matrícula, estágio, TCC, atividades complementares e prazos. As respostas vêm dos documentos oficiais e sempre mostram a fonte.</p>
+      <div class="stats" id="stats">
+        <div><b data-count="14">0</b><span>assuntos</span></div>
+        <div><b data-count="11">0</b><span>prazos</span></div>
+        <div><b data-count="2">0</b><span>modelos</span></div>
+      </div>
+    </div>
+
+    <div class="chat reveal" id="chat" role="region" aria-label="Assistente virtual">
+      <div class="chat-head">
+        <span class="dot" aria-hidden="true"></span>
+        <div><strong>Assistente do Balcão</strong><small>Responde com base nos documentos do curso</small></div>
+        <button type="button" class="ghost" id="clear" title="Limpar conversa">Limpar</button>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="form" autocomplete="off">
+        <label for="q" class="sr">Escreva sua dúvida</label>
+        <input id="q" type="text" placeholder="Ex.: quando é o ajuste de matrícula?" maxlength="200">
+        <button type="submit" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="assuntos">
+  <div class="sec-head reveal">
+    <h2>Assuntos</h2>
+    <p>Escolha um tema para ver a resposta completa ou busque pelo nome.</p>
+  </div>
+  <div class="search reveal">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <label for="filter" class="sr">Buscar assunto</label>
+    <input id="filter" type="search" placeholder="Buscar assunto (ex.: estágio, bolsa, TCC)">
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nenhum assunto encontrado. Tente outra palavra ou escreva para a coordenação.</p>
+</section>
+
+<section class="steps" id="como">
+  <div class="wrap">
+    <h2 class="reveal">Como funciona</h2>
+    <div class="steps-grid">
+      <div class="step reveal"><span>1</span><strong>Pergunte</strong><p>Escreva sua dúvida ou toque em um assunto.</p></div>
+      <div class="step reveal"><span>2</span><strong>Confira a fonte</strong><p>Cada resposta indica a norma ou o documento usado.</p></div>
+      <div class="step reveal"><span>3</span><strong>Encaminhe à coordenação</strong><p>Se o caso exigir análise, o assistente indica o e-mail da coordenação para você escrever.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="prazos">
+  <div class="sec-head reveal">
+    <h2>Calendário e prazos</h2>
+    <p>Datas da Resolução CEPEX/UFPI nº 1.086, de 12/11/2026 (períodos 2026.4, 2027.1 e 2027.2). A coordenação deve conferi-las antes de publicar.</p>
+  </div>
+  <div class="next reveal" id="next"></div>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<section class="wrap sec" id="modelos">
+  <div class="sec-head reveal">
+    <h2>Modelos e manuais</h2>
+    <p>Baixe os documentos usados no Trabalho de Conclusão de Curso II.</p>
+  </div>
+  <div class="cards2">
+    <a class="dl reveal" href="Termo_de_Aceite_TCC_II.docx" download>
+      <span class="dl-i"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span>
+      <span><strong>Termo de Aceite para Orientação de TCC II</strong><small>Documento Word (.docx)</small></span>
+      <span class="dl-a" aria-hidden="true">Baixar ↓</span>
+    </a>
+    <a class="dl reveal" href="Manual_de_TCC_II_artigo.docx" download>
+      <span class="dl-i"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M8 4v13"/></svg></span>
+      <span><strong>Manual de formatação do TCC II (artigo)</strong><small>Documento Word (.docx)</small></span>
+      <span class="dl-a" aria-hidden="true">Baixar ↓</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contato">
+  <div class="contact reveal">
+    <div>
+      <h2>Fale com a coordenação</h2>
+      <p>Para casos que o assistente não resolve, escreva para a coordenação.</p>
+    </div>
+    <div class="mail">
+      <a id="mail" href="mailto:coordenacaoadmpicos@ufpi.edu.br">coordenacaoadmpicos@ufpi.edu.br</a>
+      <button type="button" class="ghost" id="copy">Copiar e-mail</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Protótipo sem vínculo oficial. Textos e prazos com [A CONFIRMAR] dependem de conferência.</span>
+    <span>Tratamento de dados (LGPD): [A CONFIRMAR]</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-in">
+    <div class="dlg-h"><h3 id="dlg-t"></h3><button type="button" class="icon-btn" id="dlg-x" aria-label="Fechar">✕</button></div>
+    <div class="dlg-b" id="dlg-b"></div>
+    <div class="dlg-f"><button type="button" class="ghost" id="dlg-copy">Copiar resposta</button><button type="button" class="solid" id="dlg-ask">Perguntar no chat</button></div>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
